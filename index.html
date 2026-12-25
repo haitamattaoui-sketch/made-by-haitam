@@ -544,7 +544,7 @@
       var slot = card.getAttribute("data-slot") || "";
       var nameEl = card.querySelector("[data-name]");
       var name = nameEl ? nameEl.textContent.trim() : "";
-      var isPlaceholder = !name || nameEl.classList.contains("ph") || name === "اسم المنتوج";
+      var isPlaceholder = !name || name === "اسم المنتوج";
       var product = isPlaceholder ? ("المنتوج " + slot) : name;
       var msg = "السلام، بغيت نطلب «" + product + "» من Made By Haitam";
       var btn = card.querySelector(".btn");
