@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made By Haitam</title>
+<meta name="description" content="منتوجات Made By Haitam. الطلب عبر واتساب.">
+<meta name="theme-color" content="#00051B">
+<link rel="icon" href="favicon.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Made By Haitam">
+<meta property="og:description" content="منتوجات Made By Haitam. الطلب عبر واتساب.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep: #00051B;
+    --navy: #010A26;
+    --navy-soft: #071334;
+    --surface: #061230;
+    --surface-2: #040C22;
+    --gold: #D9A441;
+    --gold-light: #F2CE72;
+    --gold-hi: #FFE888;
+    --gold-deep: #AF6E10;
+    --ink: #F3EEE3;
+    --muted: #8B9AB8;
+    --line: rgba(217, 164, 65, 0.22);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    color: var(--ink);
+    background-color: var(--navy-deep);
+    background-image:
+      radial-gradient(90% 55% at 50% -8%, rgba(23, 51, 118, 0.55) 0%, rgba(3, 12, 38, 0.25) 45%, rgba(0, 5, 27, 0) 72%),
+      radial-gradient(70% 40% at 50% 0%, rgba(217, 164, 65, 0.10) 0%, rgba(217, 164, 65, 0) 65%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    line-height: 1.65;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 32px) clamp(28px, 6vw, 48px);
+  }
+
+  /* ---------- header ---------- */
+  .site-head {
+    text-align: center;
+    padding: clamp(28px, 8vw, 56px) 0 clamp(18px, 4vw, 30px);
+  }
+
+  .logo {
+    display: block;
+    width: clamp(132px, 34vw, 208px);
+    height: auto;
+    margin: 0 auto;
+    filter: drop-shadow(0 10px 26px rgba(217, 164, 65, 0.20));
+  }
+
+  .brand {
+    margin: clamp(12px, 3vw, 18px) 0 0;
+    font-size: clamp(1.28rem, 5.4vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .rule {
+    width: 74px;
+    height: 2px;
+    margin: clamp(14px, 3vw, 20px) auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(217, 164, 65, 0), var(--gold) 45%, var(--gold-hi) 55%, rgba(217, 164, 65, 0));
+  }
+
+  /* ---------- section title ---------- */
+  .section-title {
+    margin: clamp(6px, 2vw, 12px) 0 clamp(16px, 4vw, 26px);
+    font-size: clamp(1.05rem, 4.2vw, 1.35rem);
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line), rgba(217, 164, 65, 0));
+  }
+
+  .section-title .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px rgba(217, 164, 65, 0.7);
+    flex: none;
+  }
+
+  /* ---------- grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(14px, 3.4vw, 22px);
+  }
+
+  @media (min-width: 620px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* ---------- card ---------- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(12px, 3vw, 16px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--navy-soft) 0%, var(--surface-2) 100%);
+    box-shadow: 0 18px 34px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 232, 136, 0.05);
+    min-width: 0;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .slot {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--gold-light);
+    padding: 3px 11px;
+    border: 1px solid rgba(217, 164, 65, 0.38);
+    border-radius: 999px;
+    background: rgba(217, 164, 65, 0.08);
+    white-space: nowrap;
+  }
+
+  .shot {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1.5px dashed rgba(217, 164, 65, 0.32);
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.022), rgba(255, 255, 255, 0)),
+      repeating-linear-gradient(135deg, rgba(217, 164, 65, 0.045) 0 1px, transparent 1px 14px);
+    color: rgba(160, 176, 206, 0.75);
+    text-align: center;
+    padding: 10px;
+  }
+
+  .shot-icon {
+    width: clamp(30px, 9vw, 40px);
+    height: clamp(30px, 9vw, 40px);
+    color: rgba(217, 164, 65, 0.62);
+    flex: none;
+  }
+
+  .shot-text {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .name {
+    margin: 0;
+    font-size: clamp(1rem, 3.6vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.5;
+    min-height: 1.5em;
+    overflow-wrap: anywhere;
+  }
+
+  .price {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    font-weight: 500;
+    min-height: 1.5em;
+  }
+
+  .ph {
+    color: #7B89A6;
+    font-weight: 400;
+    border-bottom: 1px dashed rgba(123, 137, 166, 0.55);
+    padding-bottom: 1px;
+  }
+
+  .price .ph { color: rgba(217, 164, 65, 0.6); border-bottom-color: rgba(217, 164, 65, 0.35); }
+
+  .btn {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 16px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+    color: #1B1200;
+    font-size: 0.97rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 22px -12px rgba(217, 164, 65, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn svg { width: 19px; height: 19px; flex: none; }
+
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn:focus-visible,
+  .ig:focus-visible {
+    outline: 2px solid var(--gold-hi);
+    outline-offset: 3px;
+  }
+
+  /* ---------- delivery ---------- */
+  .delivery {
+    margin-top: clamp(20px, 5vw, 32px);
+    padding: clamp(16px, 4vw, 22px) clamp(16px, 4vw, 24px);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--gold);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(7, 19, 52, 0.9), rgba(4, 12, 34, 0.9));
+  }
+
+  .delivery h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .delivery h2 svg { width: 20px; height: 20px; flex: none; }
+
+  .delivery ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 0.94rem;
+    color: #D8DFEC;
+  }
+
+  .delivery li { display: flex; gap: 8px; align-items: baseline; }
+
+  .delivery li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(217, 164, 65, 0.75);
+    flex: none;
+    transform: translateY(-2px);
+  }
+
+  .delivery strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    margin-top: clamp(26px, 6vw, 40px);
+    padding-top: clamp(18px, 4vw, 26px);
+    border-top: 1px solid rgba(217, 164, 65, 0.16);
+    display: flex;
+    justify-content: center;
+  }
+
+  .ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid rgba(217, 164, 65, 0.3);
+    border-radius: 999px;
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    background: rgba(217, 164, 65, 0.06);
+  }
+
+  .ig svg { width: 20px; height: 20px; flex: none; }
+
+  .ig:hover { background: rgba(217, 164, 65, 0.12); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <img class="logo" src="logo.png" alt="Made By Haitam" width="714" height="439">
+      <p class="brand">Made By Haitam</p>
+      <div class="rule" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <h1 class="section-title"><span class="dot" aria-hidden="true"></span>المنتوجات</h1>
+
+      <div class="grid">
+      <article class="card" data-slot="1">
+        <div class="card-head">
+          <span class="slot">المنتوج 1</span>
+        </div>
+
+        <div class="shot">
+          <svg class="shot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <circle cx="8.5" cy="10" r="1.6"></circle>
+            <path d="M3.5 17.5l4.6-4.4a2 2 0 0 1 2.7 0l3.1 3"></path>
+            <path d="M13.5 14.6l1.9-1.8a2 2 0 0 1 2.7 0l2.4 2.3"></path>
+          </svg>
+          <span class="shot-text">صورة المنتوج</span>
+        </div>
+
+        <h2 class="name"><span class="ph" data-name>اسم المنتوج</span></h2>
+        <p class="price"><span class="ph">الثمن</span></p>
+
+        <a class="btn" href="https://wa.me/212717958272?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%C2%AB%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%201%C2%BB%20%D9%85%D9%86%20Made%20By%20Haitam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.86.5 3.6 1.4 5.1L2 22l5.2-1.55a9.9 9.9 0 0 0 4.84 1.25h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 17.9h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.92.93-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.33c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.68 2.57 4.07 3.6.57.25 1.01.4 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+          </svg>
+          <span>اطلب عبر واتساب</span>
+        </a>
+      </article>
+
+      <article class="card" data-slot="2">
+        <div class="card-head">
+          <span class="slot">المنتوج 2</span>
+        </div>
+
+        <div class="shot">
+          <svg class="shot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <circle cx="8.5" cy="10" r="1.6"></circle>
+            <path d="M3.5 17.5l4.6-4.4a2 2 0 0 1 2.7 0l3.1 3"></path>
+            <path d="M13.5 14.6l1.9-1.8a2 2 0 0 1 2.7 0l2.4 2.3"></path>
+          </svg>
+          <span class="shot-text">صورة المنتوج</span>
+        </div>
+
+        <h2 class="name"><span class="ph" data-name>اسم المنتوج</span></h2>
+        <p class="price"><span class="ph">الثمن</span></p>
+
+        <a class="btn" href="https://wa.me/212717958272?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%C2%AB%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%202%C2%BB%20%D9%85%D9%86%20Made%20By%20Haitam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.86.5 3.6 1.4 5.1L2 22l5.2-1.55a9.9 9.9 0 0 0 4.84 1.25h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 17.9h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.92.93-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.33c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.68 2.57 4.07 3.6.57.25 1.01.4 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+          </svg>
+          <span>اطلب عبر واتساب</span>
+        </a>
+      </article>
+
+      <article class="card" data-slot="3">
+        <div class="card-head">
+          <span class="slot">المنتوج 3</span>
+        </div>
+
+        <div class="shot">
+          <svg class="shot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <circle cx="8.5" cy="10" r="1.6"></circle>
+            <path d="M3.5 17.5l4.6-4.4a2 2 0 0 1 2.7 0l3.1 3"></path>
+            <path d="M13.5 14.6l1.9-1.8a2 2 0 0 1 2.7 0l2.4 2.3"></path>
+          </svg>
+          <span class="shot-text">صورة المنتوج</span>
+        </div>
+
+        <h2 class="name"><span class="ph" data-name>اسم المنتوج</span></h2>
+        <p class="price"><span class="ph">الثمن</span></p>
+
+        <a class="btn" href="https://wa.me/212717958272?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%C2%AB%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%203%C2%BB%20%D9%85%D9%86%20Made%20By%20Haitam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.86.5 3.6 1.4 5.1L2 22l5.2-1.55a9.9 9.9 0 0 0 4.84 1.25h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 17.9h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.92.93-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.33c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.68 2.57 4.07 3.6.57.25 1.01.4 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+          </svg>
+          <span>اطلب عبر واتساب</span>
+        </a>
+      </article>
+
+      <article class="card" data-slot="4">
+        <div class="card-head">
+          <span class="slot">المنتوج 4</span>
+        </div>
+
+        <div class="shot">
+          <svg class="shot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <circle cx="8.5" cy="10" r="1.6"></circle>
+            <path d="M3.5 17.5l4.6-4.4a2 2 0 0 1 2.7 0l3.1 3"></path>
+            <path d="M13.5 14.6l1.9-1.8a2 2 0 0 1 2.7 0l2.4 2.3"></path>
+          </svg>
+          <span class="shot-text">صورة المنتوج</span>
+        </div>
+
+        <h2 class="name"><span class="ph" data-name>اسم المنتوج</span></h2>
+        <p class="price"><span class="ph">الثمن</span></p>
+
+        <a class="btn" href="https://wa.me/212717958272?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%C2%AB%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%204%C2%BB%20%D9%85%D9%86%20Made%20By%20Haitam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.86.5 3.6 1.4 5.1L2 22l5.2-1.55a9.9 9.9 0 0 0 4.84 1.25h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 17.9h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.92.93-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.33c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.68 2.57 4.07 3.6.57.25 1.01.4 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+          </svg>
+          <span>اطلب عبر واتساب</span>
+        </a>
+      </article>
+
+      <article class="card" data-slot="5">
+        <div class="card-head">
+          <span class="slot">المنتوج 5</span>
+        </div>
+
+        <div class="shot">
+          <svg class="shot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <circle cx="8.5" cy="10" r="1.6"></circle>
+            <path d="M3.5 17.5l4.6-4.4a2 2 0 0 1 2.7 0l3.1 3"></path>
+            <path d="M13.5 14.6l1.9-1.8a2 2 0 0 1 2.7 0l2.4 2.3"></path>
+          </svg>
+          <span class="shot-text">صورة المنتوج</span>
+        </div>
+
+        <h2 class="name"><span class="ph" data-name>اسم المنتوج</span></h2>
+        <p class="price"><span class="ph">الثمن</span></p>
+
+        <a class="btn" href="https://wa.me/212717958272?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%C2%AB%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%205%C2%BB%20%D9%85%D9%86%20Made%20By%20Haitam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.86.5 3.6 1.4 5.1L2 22l5.2-1.55a9.9 9.9 0 0 0 4.84 1.25h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 17.9h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.92.93-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.33c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.68 2.57 4.07 3.6.57.25 1.01.4 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+          </svg>
+          <span>اطلب عبر واتساب</span>
+        </a>
+      </article>
+
+      <article class="card" data-slot="6">
+        <div class="card-head">
+          <span class="slot">المنتوج 6</span>
+        </div>
+
+        <div class="shot">
+          <svg class="shot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect>
+            <circle cx="8.5" cy="10" r="1.6"></circle>
+            <path d="M3.5 17.5l4.6-4.4a2 2 0 0 1 2.7 0l3.1 3"></path>
+            <path d="M13.5 14.6l1.9-1.8a2 2 0 0 1 2.7 0l2.4 2.3"></path>
+          </svg>
+          <span class="shot-text">صورة المنتوج</span>
+        </div>
+
+        <h2 class="name"><span class="ph" data-name>اسم المنتوج</span></h2>
+        <p class="price"><span class="ph">الثمن</span></p>
+
+        <a class="btn" href="https://wa.me/212717958272?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%C2%AB%D8%A7%D9%84%D9%85%D9%86%D8%AA%D9%88%D8%AC%206%C2%BB%20%D9%85%D9%86%20Made%20By%20Haitam" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.86.5 3.6 1.4 5.1L2 22l5.2-1.55a9.9 9.9 0 0 0 4.84 1.25h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm0 17.9h-.01a8.2 8.2 0 0 1-4.17-1.14l-.3-.18-3.1.92.93-3.02-.2-.31a8.16 8.16 0 0 1-1.25-4.33c0-4.52 3.68-8.2 8.2-8.2 2.19 0 4.25.86 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.2 8.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.68 2.57 4.07 3.6.57.25 1.01.4 1.36.5.57.19 1.09.16 1.5.1.46-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+          </svg>
+          <span>اطلب عبر واتساب</span>
+        </a>
+      </article>
+      </div>
+
+      <section class="delivery" aria-labelledby="delivery-title">
+        <h2 id="delivery-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 7.5h10.5v9H2.5z"></path>
+            <path d="M13 10.5h4.2l3.3 3.2v2.8H13z"></path>
+            <circle cx="6.6" cy="18.4" r="1.6"></circle>
+            <circle cx="17.2" cy="18.4" r="1.6"></circle>
+          </svg>
+          التوصيل
+        </h2>
+        <ul>
+          <li><span><strong>التيشرتات:</strong> لجميع مدن المغرب.</span></li>
+          <li><span><strong>الكيسان والطابلوات:</strong> طنجة فقط.</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <a class="ig" href="https://www.instagram.com/madebyhaitam/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span dir="ltr">@madebyhaitam</span>
+      </a>
+    </footer>
+  </div>
+
+<script>
+  // Keeps every order button pointing at the slot's current product.
+  // While the name is still a placeholder the message names the slot
+  // ("المنتوج 1"); once a real name is typed in, it names the product.
+  (function () {
+    var WA = "https://wa.me/212717958272?text=";
+    document.querySelectorAll(".card").forEach(function (card) {
+      var slot = card.getAttribute("data-slot") || "";
+      var nameEl = card.querySelector("[data-name]");
+      var isPlaceholder = nameEl && nameEl.querySelector(".ph");
+      var product = (nameEl && !isPlaceholder) ? nameEl.textContent.trim() : "";
+      if (!product) product = "المنتوج " + slot;
+      var msg = "السلام، بغيت نطلب «" + product + "» من Made By Haitam";
+      var btn = card.querySelector(".btn");
+      if (btn) btn.setAttribute("href", WA + encodeURIComponent(msg));
+    });
+  })();
+</script>
+</body>
+</html>
